@@ -12,7 +12,7 @@ while True:
 
 with open("products.csv", "r", encoding="utf-8", newline="") as infile:
     reader = csv.DictReader(infile)
-    fieldnames = reader.fieldnames
+    fieldnames = reader.fieldnames or []
     filtered = [row for row in reader if float(row["price"]) > min_price]
 
 with open("filtered_products.csv", "w", encoding="utf-8", newline="") as outfile:
